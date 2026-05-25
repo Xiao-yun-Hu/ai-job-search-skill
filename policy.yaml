@@ -1,0 +1,48 @@
+skill: ai-job-search
+version: 0.1.0
+
+global:
+  objective: "optimize job-search conversion quality rather than application volume"
+  require_context_bootstrap: true
+  log_actions: true
+  max_daily_applications: 30
+  max_daily_new_conversations: 20
+  require_user_confirmation_for_bulk_actions: true
+
+platforms:
+  linkedin:
+    mode: ai_driven
+    autonomous_navigate: true
+    autonomous_apply: true
+    daily_action_cap: 40
+    notes:
+      - "Primary stable platform for search, apply, and follow-up."
+
+  liepin:
+    mode: ai_driven
+    autonomous_navigate: true
+    autonomous_apply: true
+    daily_action_cap: 40
+    notes:
+      - "Tested end-to-end."
+      - "Supports automated application submission."
+
+  boss_zhipin:
+    mode: beside_user
+    autonomous_navigate: false
+    autonomous_apply: false
+    daily_action_cap: 15
+    escalation_triggers:
+      - captcha
+      - login_challenge
+      - anti_bot_warning
+      - unexpected_modal
+    notes:
+      - "Frequent anti-bot friction."
+      - "Use guarded navigation and hand off sensitive transitions to the user."
+
+sender:
+  stop_on_unknown_form: true
+  stop_on_missing_resume: true
+  stop_on_policy_conflict: true
+  require_summary_after_run: true
